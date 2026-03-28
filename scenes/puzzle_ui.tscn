@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://bikuvhmxdj4k"]
+
+[ext_resource type="Script" uid="uid://br2r8krfeojc6" path="res://scripts/puzzle_ui.gd" id="1_82jql"]
+
+[node name="PuzzleUI" type="CanvasLayer"]
+visible = false
+script = ExtResource("1_82jql")
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GridContainer" type="GridContainer" parent="Panel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+columns = 3

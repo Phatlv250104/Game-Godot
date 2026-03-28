@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://b0bxwfut6oeyk"]
+
+[ext_resource type="Script" uid="uid://du0vo5gxwlh3e" path="res://scripts/ore.gd" id="1_84iim"]
+[ext_resource type="Texture2D" uid="uid://bl5hn0yn8qhw2" path="res://assets/sprites/QuangSat-removebg-preview.png" id="2_f6cf6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y7mvg"]
+radius = 24.020824
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f6cf6"]
+radius = 15.033297
+
+[node name="Ore" type="Node2D"]
+script = ExtResource("1_84iim")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(2.3841858e-07, 0)
+scale = Vector2(0.079302445, 0.06801101)
+texture = ExtResource("2_f6cf6")
+region_enabled = true
+region_rect = Rect2(2.7274475, 2.5640068, 491.93765, 499.25815)
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_y7mvg")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("CircleShape2D_f6cf6")

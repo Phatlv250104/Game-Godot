@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://4gsfwlxmxrys"]
+
+[ext_resource type="Script" uid="uid://wlpnoo5p5a14" path="res://scripts/item_drop_tree.gd" id="1_m3n05"]
+[ext_resource type="Texture2D" uid="uid://daj4kwo1vyfya" path="res://assets/sprites/Wook.png" id="2_m3n05"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2875a"]
+size = Vector2(48, 20)
+
+[node name="itemDrop_Tree" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_m3n05")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 9.536743e-07)
+scale = Vector2(0.08056641, 0.10711092)
+texture = ExtResource("2_m3n05")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_2875a")

@@ -1,0 +1,11 @@
+extends Area2D
+
+func _ready():
+	body_entered.connect(_on_body_entered)
+
+func _on_body_entered(body):
+	if body.is_in_group("player"):
+		# 🔥 LƯU TRẠNG THÁI
+		body.save_data()
+		# Chỉ cần gọi hàm từ Global, Global sẽ lo hết phần còn lại
+		Global.transition_to_scene("res://scenes/map_3.tscn", Vector2(-5, -160))

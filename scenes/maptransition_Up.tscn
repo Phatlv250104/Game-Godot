@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://di8q3e46q4jm3"]
+
+[ext_resource type="Script" uid="uid://bf6jr56vv5f80" path="res://scripts/maptransition_Up.gd" id="1_xlapc"]
+
+[node name="MapTransition_Up" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_xlapc")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

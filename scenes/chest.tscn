@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cjm082p80n8u1"]
+
+[ext_resource type="Script" uid="uid://bl6odjbbe33hi" path="res://scenes/chest.gd" id="1_sy5e1"]
+[ext_resource type="Texture2D" uid="uid://dviumh4okjiu" path="res://assets/sprites/Ruong-removebg-preview.png" id="2_gqd3d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yue2o"]
+size = Vector2(82.5, 53)
+
+[node name="Chest" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_sy5e1")
+item_texture = ExtResource("2_gqd3d")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.21819526, 0.21341462)
+texture = ExtResource("2_gqd3d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_yue2o")

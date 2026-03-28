@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://3nh0nqsmmbt5"]
+
+[ext_resource type="Texture2D" uid="uid://bl5hn0yn8qhw2" path="res://assets/sprites/QuangSat-removebg-preview.png" id="1_7mter"]
+[ext_resource type="Script" uid="uid://brodexrvemjyl" path="res://scripts/puzzle_object.gd" id="1_53ktx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_53ktx"]
+radius = 22.022715
+
+[node name="PuzzleObject" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_53ktx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 0.9999981)
+scale = Vector2(0.12799999, 0.122999996)
+texture = ExtResource("1_7mter")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_53ktx")
