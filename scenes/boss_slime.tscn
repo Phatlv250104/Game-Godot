@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://dr143ls8pvj3s"]
+[gd_scene load_steps=34 format=3 uid="uid://dr143ls8pvj3s"]
 
 [ext_resource type="Script" uid="uid://b0b1nmvanyfmd" path="res://scripts/boss_slime.gd" id="1_r3e0i"]
 [ext_resource type="Texture2D" uid="uid://dpijsr77vnq2w" path="res://assets/sprites/Skill_DanDoc1.png" id="1_vd2mp"]
@@ -203,29 +203,37 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xk7eg"]
-size = Vector2(163, 41)
+size = Vector2(115, 34)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hrocv"]
+radius = 48.010414
 
 [node name="BossSlime" type="CharacterBody2D"]
 z_index = 5
-collision_layer = 64
-collision_mask = 3
+collision_layer = 2
 script = ExtResource("1_r3e0i")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.90827477, 0.69153637)
+position = Vector2(-1.9073486e-06, 0)
+scale = Vector2(0.66353905, 0.5114825)
 sprite_frames = SubResource("SpriteFrames_c3850")
-animation = &"atk_shoot"
-frame = 3
-frame_progress = 1.0
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-3.5, 20.5)
+position = Vector2(-1.5, 17)
 shape = SubResource("RectangleShape2D_xk7eg")
 
 [node name="Muzzle" type="Marker2D" parent="."]
-position = Vector2(78, 0)
+position = Vector2(56, 0)
 
 [node name="ActionTimer" type="Timer" parent="."]
 autostart = true
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+shape = SubResource("CircleShape2D_hrocv")
 
 [connection signal="timeout" from="ActionTimer" to="." method="_on_action_timer_timeout"]

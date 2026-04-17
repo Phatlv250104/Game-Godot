@@ -74,17 +74,20 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wdn2q"]
-size = Vector2(193, 163)
+size = Vector2(109, 102)
 
 [node name="PoisonPuddle" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
 script = ExtResource("1_58x8p")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.53265303, 0.59569377)
 sprite_frames = SubResource("SpriteFrames_fue32")
 animation = &"start"
 frame = 3
 frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-0.5, -1.5)
+position = Vector2(0.5, 0)
 shape = SubResource("RectangleShape2D_wdn2q")

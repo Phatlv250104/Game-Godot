@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@export var health: int = 30 
 @export var bullet_path: PackedScene = preload("res://scenes/slime_bullet.tscn")
 @export var minion_scene: PackedScene = preload("res://scenes/slime.tscn")
 @export var puddle_scene: PackedScene = preload("res://scenes/poison_puddle.tscn")
@@ -34,12 +35,29 @@ func _physics_process(_delta: float) -> void:
 				sprite.flip_h = dir.x < 0
 				move_and_slide()
 
+func take_damage(dmg: int):
+	if health <= 0: return
+	health -= dmg
+	
+	is_attacking = true
+	sprite.play("hurt")
+	await sprite.animation_finished
+	is_attacking = false
+	
+	if health <= 0:
+		die()
+
+func die():
+	is_attacking = true
+	set_physics_process(false)
+	sprite.play("death")
+	await sprite.animation_finished
+	queue_free()
+
 func _on_action_timer_timeout() -> void:
 	if is_attacking: return
-	
 	var r = randi() % 5
 	current_state = states[r]
-	
 	match current_state:
 		"SHOOT": attack_shoot()
 		"SUMMON": attack_summon()
@@ -49,14 +67,12 @@ func attack_shoot():
 	is_attacking = true
 	velocity = Vector2.ZERO
 	sprite.play("atk_shoot")
-	
 	await get_tree().create_timer(0.3).timeout
 	if player:
 		var b = bullet_path.instantiate()
 		b.global_position = muzzle.global_position
 		b.direction = global_position.direction_to(player.global_position)
 		get_parent().add_child(b)
-		
 	await sprite.animation_finished
 	finish_attack()
 
@@ -65,11 +81,9 @@ func attack_summon():
 	if minions_count >= 5:
 		finish_attack()
 		return
-
 	is_attacking = true
 	velocity = Vector2.ZERO
 	sprite.play("summon")
-	
 	await get_tree().create_timer(0.6).timeout
 	for i in range(2):
 		if minion_scene:
@@ -78,11 +92,8 @@ func attack_summon():
 			var offset = Vector2(randf_range(-60, 60), randf_range(-60, 60))
 			m.global_position = global_position + offset
 			get_parent().add_child(m)
-			
-			# --- GỌI HÀM TĂNG TẦM NHÌN CHO ĐỆ ---
 			if m.has_method("set_vision_range"):
-				m.set_vision_range(350.0) # Tầm nhìn rộng để đuổi Player ngay
-
+				m.set_vision_range(350.0)
 	await sprite.animation_finished
 	action_timer.start(4.0)
 	finish_attack()
@@ -91,11 +102,9 @@ func attack_slam():
 	if not player:
 		finish_attack()
 		return
-		
 	is_attacking = true
 	velocity = Vector2.ZERO
 	sprite.play("slam")
-	
 	await get_tree().create_timer(0.2).timeout
 	
 	var target_pos = player.global_position
@@ -104,14 +113,21 @@ func attack_slam():
 	
 	await tween.finished
 	
+	# --- GÂY SÁT THƯƠNG VÀ ĐẨY LÙI KHI TIẾP ĐẤT ---
+	if player and global_position.distance_to(player.global_position) < 60:
+		var knockback_dir = global_position.direction_to(player.global_position)
+		player.take_damage(2) # Nhảy trúng mất 2 máu
+		if player is CharacterBody2D:
+			player.velocity = knockback_dir * 800.0 # Lực đẩy
+			player.move_and_slide()
+
 	if puddle_scene:
 		var p = puddle_scene.instantiate()
 		p.global_position = global_position
 		get_parent().add_child(p)
 	
-	if sprite.is_playing():
+	if sprite.is_playing():	
 		await sprite.animation_finished
-		
 	finish_attack()
 
 func finish_attack():
@@ -119,3 +135,7 @@ func finish_attack():
 	current_state = "IDLE"
 	if action_timer.is_stopped():
 		action_timer.start(2.0)
+
+func _on_hurt_box_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.take_damage(1)

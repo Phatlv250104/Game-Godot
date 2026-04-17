@@ -131,6 +131,9 @@ func _physics_process(delta):
 
 	if direction != Vector2.ZERO:
 		direction = direction.normalized()
+	else:
+		# SỬA TẠI ĐÂY: Giúp lực đẩy lùi giảm dần tự nhiên thay vì khựng lại ngay
+		velocity = velocity.move_toward(Vector2.ZERO, 1000 * delta)
 
 	velocity = direction * SPEED
 	move_and_slide()
@@ -239,6 +242,11 @@ func take_damage(dmg := 1):
 
 	hp -= dmg
 	hp_bar.value = hp
+	
+	# HIỆU ỨNG: Chớp đỏ khi bị trúng đòn
+	var tween = create_tween()
+	tween.tween_property(anim, "modulate", Color.RED, 0.1)
+	tween.tween_property(anim, "modulate", Color.WHITE, 0.1)
 
 	if hp <= 0:
 		die()
