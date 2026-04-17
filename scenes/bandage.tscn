@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://hawsss584j31"]
+
+[ext_resource type="Texture2D" uid="uid://bjsmuplswn3ip" path="res://assets/sprites/BangGac1.png" id="1_45g78"]
+[ext_resource type="Script" uid="uid://iww7qn63ia7u" path="res://scripts/bandage.gd" id="1_en5rq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_en5rq"]
+radius = 13.341664
+
+[node name="Bandage" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_en5rq")
+item_texture = ExtResource("1_45g78")
+unique_id = "bandage"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.08764648, 0.08586761)
+texture = ExtResource("1_45g78")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_en5rq")

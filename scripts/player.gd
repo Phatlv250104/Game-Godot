@@ -45,7 +45,7 @@ func _ready():
 
 	hp = max_hp
 
-	# ===== LOAD =====
+	# LOAD
 	if Global.next_spawn != Vector2.ZERO:
 		global_position = Global.next_spawn
 		Global.next_spawn = Vector2.ZERO
@@ -55,7 +55,6 @@ func _ready():
 	hp_bar.max_value = max_hp
 	hp_bar.value = hp
 
-	# 🔥 delay 1 frame để map load xong rồi mới set camera
 	await get_tree().process_frame
 	set_camera_limits()
 
@@ -66,12 +65,21 @@ func _ready():
 	inventory_ui.visible = false
 
 
+# =====================
+# SAVE
+# =====================
+func _notification(what):
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		print("💾 Auto Save khi thoát game")
+		save_data()
+		Global.save_to_file()
+
 func save_data():
 	Global.save_player(self)
 
 
 # =====================
-# FIX CAMERA (QUAN TRỌNG)
+# CAMERA
 # =====================
 func set_camera_limits():
 
@@ -83,7 +91,6 @@ func set_camera_limits():
 		return
 
 	var map = container.get_child(0)
-
 	var map_layer = map.find_child("GroundLayer", true, false)
 
 	if map_layer and map_layer is TileMapLayer and camera:
@@ -97,8 +104,6 @@ func set_camera_limits():
 		camera.limit_bottom = int(rect.end.y * tile_size.y)
 
 		camera.limit_smoothed = true
-
-		print("✅ Camera OK")
 	else:
 		print("❌ Không tìm thấy GroundLayer")
 
@@ -107,6 +112,12 @@ func set_camera_limits():
 # DI CHUYỂN
 # =====================
 func _physics_process(delta):
+
+	# 🔥 FIX: khi mở puzzle thì đứng yên
+	if get_tree().paused:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
 
 	if is_dead:
 		velocity = Vector2.ZERO
@@ -144,7 +155,6 @@ func update_animation(dir: Vector2):
 				last_direction = "down"
 
 		else:
-
 			anim.play("walk_side")
 			last_direction = "side"
 
@@ -152,16 +162,12 @@ func update_animation(dir: Vector2):
 			facing_right = dir.x > 0
 
 	else:
-
 		match last_direction:
-
 			"up":
 				anim.play("walk_up")
 				anim.frame = 0
-
 			"down":
 				anim.play("idle_down")
-
 			"side":
 				anim.play("walk_side")
 				anim.frame = 0
@@ -172,6 +178,10 @@ func update_animation(dir: Vector2):
 # INPUT
 # =====================
 func _input(event):
+
+	# 🔥 FIX: chặn toàn bộ input khi mở puzzle
+	if get_tree().paused:
+		return
 
 	if is_dead:
 		return
@@ -184,10 +194,8 @@ func _input(event):
 		if event.button_index == MOUSE_BUTTON_RIGHT:
 
 			if current_ore:
-
 				if current_ore.has_method("mine"):
 					current_ore.mine()
-
 				elif current_ore.has_method("hit"):
 					current_ore.hit()
 
@@ -195,9 +203,7 @@ func _input(event):
 			attack()
 
 	if event.is_action_pressed("ui_accept"):
-
 		var item = preload("res://assets/sprites/QuangSat-removebg-preview.png")
-
 		inventory_ui.add_item(item)
 
 
@@ -206,20 +212,20 @@ func _input(event):
 # =====================
 func attack():
 
+	if get_tree().paused:
+		return
+
 	if not can_attack or is_dead:
 		return
 
 	can_attack = false
 
 	for area in attack_area.get_overlapping_areas():
-
 		var target = area.get_parent()
-
 		if target.has_method("take_damage"):
 			target.take_damage(1)
 
 	await get_tree().create_timer(attack_cooldown).timeout
-
 	can_attack = true
 
 
@@ -254,7 +260,6 @@ func die():
 		label.visible = true
 
 	await get_tree().create_timer(respawn_time).timeout
-
 	respawn()
 
 

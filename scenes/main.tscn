@@ -13,4 +13,4 @@ z_index = 5
 zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 
-[node name="MapContainer" type="Node2D" parent="."]
+[node name="MapContainer" type="Node2D" parent="." groups=["map_container"]]

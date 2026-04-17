@@ -1,10 +1,12 @@
-[gd_scene load_steps=10 format=4 uid="uid://7vmj0k213u64"]
+[gd_scene load_steps=12 format=4 uid="uid://7vmj0k213u64"]
 
 [ext_resource type="Texture2D" uid="uid://7we24ns42mql" path="res://assets/sprites/MapB.jpg" id="1_3h78v"]
 [ext_resource type="Script" uid="uid://crfwkqtueitv8" path="res://scripts/map_2.gd" id="1_a7y6p"]
 [ext_resource type="Script" uid="uid://c48c6bb2uie8m" path="res://scripts/portal_to_map_1.gd" id="2_t2xha"]
 [ext_resource type="PackedScene" uid="uid://2av8t71bvlac" path="res://scenes/tree.tscn" id="5_8i8ja"]
+[ext_resource type="PackedScene" uid="uid://hawsss584j31" path="res://scenes/bandage.tscn" id="6_exien"]
 [ext_resource type="Script" uid="uid://ma05xiakeuk6" path="res://scripts/portal_to_map_3.gd" id="6_uic66"]
+[ext_resource type="PackedScene" uid="uid://clwc5est6kc73" path="res://scenes/slime.tscn" id="7_exien"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_t2xha"]
 texture = ExtResource("1_3h78v")
@@ -3174,19 +3176,28 @@ position = Vector2(136, -68)
 position = Vector2(-78, -109)
 
 [node name="Tree5" parent="Trees" instance=ExtResource("5_8i8ja")]
-position = Vector2(270, 110)
+position = Vector2(276, 13)
 
 [node name="Tree6" parent="Trees" instance=ExtResource("5_8i8ja")]
-position = Vector2(127, 86)
+position = Vector2(124, 48)
 
 [node name="Tree7" parent="Trees" instance=ExtResource("5_8i8ja")]
-position = Vector2(-65, 66)
+position = Vector2(-53, 23)
 
 [node name="Tree8" parent="Trees" instance=ExtResource("5_8i8ja")]
-position = Vector2(-172, 120)
+position = Vector2(-132, 105)
 
 [node name="Tree9" parent="Trees" instance=ExtResource("5_8i8ja")]
 position = Vector2(274, -95)
+
+[node name="Tree10" parent="Trees" instance=ExtResource("5_8i8ja")]
+position = Vector2(202, -16)
+
+[node name="Tree11" parent="Trees" instance=ExtResource("5_8i8ja")]
+position = Vector2(27, -37)
+
+[node name="Tree12" parent="Trees" instance=ExtResource("5_8i8ja")]
+position = Vector2(25, 105)
 
 [node name="Portal_to_map3" type="Area2D" parent="."]
 collision_mask = 2
@@ -3195,3 +3206,37 @@ script = ExtResource("6_uic66")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Portal_to_map3"]
 position = Vector2(14.5, 292)
 shape = SubResource("RectangleShape2D_8i8ja")
+
+[node name="Bandages" type="Node2D" parent="."]
+
+[node name="Bandage" parent="Bandages" instance=ExtResource("6_exien")]
+position = Vector2(-214, 41)
+
+[node name="Bandage2" parent="Bandages" instance=ExtResource("6_exien")]
+position = Vector2(29, -109)
+
+[node name="Bandage3" parent="Bandages" instance=ExtResource("6_exien")]
+position = Vector2(342, 135)
+
+[node name="Bandage4" parent="Bandages" instance=ExtResource("6_exien")]
+position = Vector2(217, 177)
+
+[node name="Bandage5" parent="Bandages" instance=ExtResource("6_exien")]
+position = Vector2(-245, 166)
+
+[node name="Bandage6" parent="Bandages" instance=ExtResource("6_exien")]
+position = Vector2(-257, -35)
+
+[node name="Bandage7" parent="Bandages" instance=ExtResource("6_exien")]
+position = Vector2(-193, 125)
+
+[node name="Bandage8" parent="Bandages" instance=ExtResource("6_exien")]
+position = Vector2(58, 37)
+
+[node name="Slimes" type="Node2D" parent="."]
+
+[node name="Slime" parent="Slimes" instance=ExtResource("7_exien")]
+position = Vector2(266, 143)
+
+[node name="Slime2" parent="Slimes" instance=ExtResource("7_exien")]
+position = Vector2(-153, 31)

@@ -1,10 +1,11 @@
-[gd_scene load_steps=12 format=4 uid="uid://c4jy73c25avrl"]
+[gd_scene load_steps=13 format=4 uid="uid://c4jy73c25avrl"]
 
 [ext_resource type="Texture2D" uid="uid://qh5bgk2jq5in" path="res://assets/sprites/MapC.jpg" id="1_awe8u"]
 [ext_resource type="Script" uid="uid://njhx0d3e8ti6" path="res://scripts/map_3.gd" id="1_s43yw"]
 [ext_resource type="Texture2D" uid="uid://7we24ns42mql" path="res://assets/sprites/MapB.jpg" id="2_jsn8n"]
 [ext_resource type="Script" uid="uid://h63mbx7ecs35" path="res://scripts/portal_to_map_2_2.gd" id="4_ryx0p"]
 [ext_resource type="Script" uid="uid://hfnhwne4ls4y" path="res://scripts/portal_to_map_4_2.gd" id="6_ryx0p"]
+[ext_resource type="PackedScene" uid="uid://dr143ls8pvj3s" path="res://scenes/boss_slime.tscn" id="7_0a7yh"]
 [ext_resource type="PackedScene" uid="uid://2av8t71bvlac" path="res://scenes/tree.tscn" id="7_vtpsr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c6pw2"]
@@ -5426,28 +5427,45 @@ shape = SubResource("RectangleShape2D_s43yw")
 [node name="Trees" type="Node2D" parent="."]
 
 [node name="Tree" parent="Trees" instance=ExtResource("7_vtpsr")]
-position = Vector2(-237, -42)
+position = Vector2(-256, -160)
 
 [node name="Tree2" parent="Trees" instance=ExtResource("7_vtpsr")]
-position = Vector2(270, 87)
+position = Vector2(323, -159)
 
 [node name="Tree3" parent="Trees" instance=ExtResource("7_vtpsr")]
-position = Vector2(275, -48)
+position = Vector2(221, -159)
 
 [node name="Tree4" parent="Trees" instance=ExtResource("7_vtpsr")]
-position = Vector2(141, -73)
+position = Vector2(119, -158)
 
 [node name="Tree5" parent="Trees" instance=ExtResource("7_vtpsr")]
-position = Vector2(-114, -74)
+position = Vector2(-154, -161)
 
 [node name="Tree6" parent="Trees" instance=ExtResource("7_vtpsr")]
-position = Vector2(-53, 95)
+position = Vector2(-327, 122)
 
 [node name="Tree7" parent="Trees" instance=ExtResource("7_vtpsr")]
-position = Vector2(126, 93)
+position = Vector2(346, -49)
+
+[node name="Tree13" parent="Trees" instance=ExtResource("7_vtpsr")]
+position = Vector2(182, 120)
+
+[node name="Tree14" parent="Trees" instance=ExtResource("7_vtpsr")]
+position = Vector2(79, 120)
 
 [node name="Tree8" parent="Trees" instance=ExtResource("7_vtpsr")]
-position = Vector2(-178, 108)
+position = Vector2(-326, 13)
 
 [node name="Tree9" parent="Trees" instance=ExtResource("7_vtpsr")]
-position = Vector2(-299, 92)
+position = Vector2(-331, -86)
+
+[node name="Tree10" parent="Trees" instance=ExtResource("7_vtpsr")]
+position = Vector2(-225, 123)
+
+[node name="Tree11" parent="Trees" instance=ExtResource("7_vtpsr")]
+position = Vector2(-123, 120)
+
+[node name="Tree12" parent="Trees" instance=ExtResource("7_vtpsr")]
+position = Vector2(284, 123)
+
+[node name="BossSlime" parent="Trees" instance=ExtResource("7_0a7yh")]

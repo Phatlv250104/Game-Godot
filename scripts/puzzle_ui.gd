@@ -6,21 +6,33 @@ var tiles = []
 var selected_tile = null
 
 const SIZE = 3
-const TILE_SIZE = 128   # tùy ảnh
+var TILE_SIZE
 
 var image
 
 func _ready():
 	hide()
-	load_image()
+
+# ======================
+# SET ẢNH (gọi từ object)
+# ======================
+func set_image(path):
+	image = load(path)
+	
+	# reset puzzle
+	for c in grid.get_children():
+		c.queue_free()
+	
+	tiles.clear()
+	
+	TILE_SIZE = image.get_width() / SIZE
+	
 	create_tiles()
 	shuffle_tiles()
 
-# load ảnh
-func load_image():
-	image = load("res://assets/sprites/QuangSat-removebg-preview.png")
-
-# tạo tile
+# ======================
+# TẠO TILE
+# ======================
 func create_tiles():
 	for i in range(SIZE * SIZE):
 		var tile = TextureButton.new()
@@ -29,7 +41,7 @@ func create_tiles():
 		tex.atlas = image
 		
 		var x = (i % SIZE) * TILE_SIZE
-		var y = (i / SIZE) * TILE_SIZE
+		var y = int(i / SIZE) * TILE_SIZE
 		
 		tex.region = Rect2(x, y, TILE_SIZE, TILE_SIZE)
 		
@@ -44,7 +56,9 @@ func create_tiles():
 		grid.add_child(tile)
 		tiles.append(tile)
 
-# trộn
+# ======================
+# TRỘN
+# ======================
 func shuffle_tiles():
 	tiles.shuffle()
 	
@@ -52,16 +66,22 @@ func shuffle_tiles():
 		grid.move_child(tiles[i], i)
 		tiles[i].set_meta("current_index", i)
 
-# click
+# ======================
+# CLICK
+# ======================
 func on_tile_pressed(tile):
 	if selected_tile == null:
 		selected_tile = tile
+		tile.modulate = Color(1, 1, 0) # highlight
 	else:
+		selected_tile.modulate = Color(1,1,1)
 		swap(tile, selected_tile)
 		selected_tile = null
 		check_win()
 
-# đổi chỗ
+# ======================
+# ĐỔI CHỖ
+# ======================
 func swap(a, b):
 	var parent = a.get_parent()
 	var index_a = a.get_index()
@@ -73,7 +93,9 @@ func swap(a, b):
 	a.set_meta("current_index", index_b)
 	b.set_meta("current_index", index_a)
 
-# kiểm tra thắng
+# ======================
+# CHECK WIN
+# ======================
 func check_win():
 	for tile in tiles:
 		if tile.get_meta("current_index") != tile.get_meta("correct_index"):
@@ -82,12 +104,13 @@ func check_win():
 	print("WIN!")
 	close_puzzle()
 
-# mở puzzle
+# ======================
+# OPEN / CLOSE
+# ======================
 func open_puzzle():
 	show()
 	get_tree().paused = true
 
-# đóng
 func close_puzzle():
 	hide()
 	get_tree().paused = false

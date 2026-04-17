@@ -69,6 +69,16 @@ position = Vector2(0, -16)
 target_position = Vector2(-15, 0)
 collision_mask = 4
 
+[node name="RayCastTop" type="RayCast2D" parent="."]
+position = Vector2(0, -16)
+target_position = Vector2(0, -12)
+collision_mask = 4
+
+[node name="RayCastDown" type="RayCast2D" parent="."]
+position = Vector2(0, -16)
+target_position = Vector2(0, 13)
+collision_mask = 4
+
 [node name="HurtArea" type="Area2D" parent="."]
 collision_layer = 16
 collision_mask = 8

@@ -14,8 +14,11 @@ func _ready():
 
 	var state = Global.world_state.get(unique_id)
 
-	# 🌲 đã chặt xong
-	if state == "cut":
+	if typeof(state) == TYPE_DICTIONARY:
+		if state.get("state") == "cut":
+			return
+
+	elif state == "cut":
 		queue_free()
 		return
 
@@ -53,8 +56,15 @@ func hit():
 func fall():
 	is_cut = true
 
-	# 🔥 CHỈ SET DROPPED
-	Global.world_state[unique_id] = "dropped"
+	var drop_pos = global_position + Vector2(randf()*20 - 10, 10)
+
+	Global.world_state[unique_id] = {
+		"state": "cut",
+		"pos": {
+			"x": drop_pos.x,
+			"y": drop_pos.y
+		}
+	}
 
 	anim.play("fall_Tree")
 
@@ -63,18 +73,27 @@ func _on_animation_finished():
 		anim.stop()
 
 	if anim.animation == "fall_Tree":
-		spawn_drop()
+		var state = Global.world_state.get(unique_id)
+
+		if typeof(state) == TYPE_DICTIONARY:
+			var pos_data = state["pos"]
+			var pos = Vector2(pos_data["x"], pos_data["y"])
+			spawn_drop(pos)
+		else:
+			spawn_drop(global_position)
+
 		queue_free()
 
 # =====================
 # DROP
 # =====================
-func spawn_drop():
+func spawn_drop(pos):
 	var drop_scene = preload("res://scenes/item_drop_tree.tscn")
 	var drop = drop_scene.instantiate()
 
 	drop.item_texture = preload("res://assets/sprites/Wook.png")
 	drop.unique_id = unique_id + "_drop"
 
-	drop.global_position = global_position + Vector2(randf()*20 - 10, 10)
+	drop.global_position = pos
+
 	get_parent().add_child(drop)

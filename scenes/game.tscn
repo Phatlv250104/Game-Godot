@@ -15247,41 +15247,30 @@ grow_vertical = 2
 text = "You Die"
 label_settings = SubResource("LabelSettings_ca42v")
 
-[node name="Node2D" type="Node2D" parent="."]
-
-[node name="Slime" parent="." instance=ExtResource("3_lbhrr")]
-position = Vector2(340, -52)
-
-[node name="Slime2" parent="." instance=ExtResource("3_lbhrr")]
-position = Vector2(-205, 231)
-
 [node name="CanvasPlayer" parent="." instance=ExtResource("9_0tnpc")]
 
 [node name="Trees" type="Node2D" parent="."]
 
 [node name="Tree" parent="Trees" instance=ExtResource("14_trtic")]
-position = Vector2(-143, 26)
+position = Vector2(-264, 50)
 
 [node name="Tree2" parent="Trees" instance=ExtResource("14_trtic")]
-position = Vector2(-59, 105)
-
-[node name="Tree3" parent="Trees" instance=ExtResource("14_trtic")]
-position = Vector2(-194, 124)
+position = Vector2(-104, 72)
 
 [node name="Tree4" parent="Trees" instance=ExtResource("14_trtic")]
-position = Vector2(-78, -69)
+position = Vector2(-87, -35)
 
 [node name="Tree5" parent="Trees" instance=ExtResource("14_trtic")]
-position = Vector2(18, 4)
+position = Vector2(53, 2)
 
 [node name="Tree6" parent="Trees" instance=ExtResource("14_trtic")]
-position = Vector2(84, 101)
+position = Vector2(87, 118)
 
 [node name="Tree7" parent="Trees" instance=ExtResource("14_trtic")]
-position = Vector2(223, 6)
+position = Vector2(250, 4)
 
 [node name="Tree8" parent="Trees" instance=ExtResource("14_trtic")]
-position = Vector2(297, 113)
+position = Vector2(338, 149)
 
 [node name="Tree9" parent="Trees" instance=ExtResource("14_trtic")]
 position = Vector2(136, -69)
@@ -15309,3 +15298,17 @@ script = ExtResource("14_ir15t")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Portal_to_mapTiepTan"]
 position = Vector2(48, -178)
 shape = SubResource("RectangleShape2D_trtic")
+
+[node name="Slimes" type="Node2D" parent="."]
+
+[node name="Slime" parent="Slimes" instance=ExtResource("3_lbhrr")]
+position = Vector2(340, -52)
+
+[node name="Slime2" parent="Slimes" instance=ExtResource("3_lbhrr")]
+position = Vector2(-196, 201)
+
+[node name="Slime3" parent="Slimes" instance=ExtResource("3_lbhrr")]
+position = Vector2(186, 118)
+
+[node name="Slime4" parent="Slimes" instance=ExtResource("3_lbhrr")]
+position = Vector2(-189, -54)

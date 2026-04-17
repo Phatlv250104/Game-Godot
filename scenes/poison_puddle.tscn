@@ -1,0 +1,90 @@
+[gd_scene load_steps=14 format=3 uid="uid://fku2cchcvjtu"]
+
+[ext_resource type="Script" uid="uid://due5cw1ipquq8" path="res://scripts/poison_puddle.gd" id="1_58x8p"]
+[ext_resource type="Texture2D" uid="uid://bsocp0xviln36" path="res://assets/sprites/VungDocBienMat1.png" id="1_xf7mq"]
+[ext_resource type="Texture2D" uid="uid://blogcrbjhtwse" path="res://assets/sprites/VungDoc1.png" id="2_58x8p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fln2l"]
+atlas = ExtResource("1_xf7mq")
+region = Rect2(31, 176, 245, 209)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lenv4"]
+atlas = ExtResource("1_xf7mq")
+region = Rect2(290, 176, 245, 209)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1qfsf"]
+atlas = ExtResource("1_xf7mq")
+region = Rect2(530, 176, 245, 209)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mm6u1"]
+atlas = ExtResource("1_xf7mq")
+region = Rect2(771, 176, 245, 209)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gi1rc"]
+atlas = ExtResource("2_58x8p")
+region = Rect2(17, 176, 201, 209)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcg45"]
+atlas = ExtResource("2_58x8p")
+region = Rect2(240, 176, 201, 209)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11213"]
+atlas = ExtResource("2_58x8p")
+region = Rect2(463, 176, 245, 209)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbhib"]
+atlas = ExtResource("2_58x8p")
+region = Rect2(751, 176, 245, 209)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fue32"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fln2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lenv4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1qfsf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mm6u1")
+}],
+"loop": false,
+"name": &"end",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gi1rc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lcg45")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11213")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbhib")
+}],
+"loop": false,
+"name": &"start",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wdn2q"]
+size = Vector2(193, 163)
+
+[node name="PoisonPuddle" type="Area2D"]
+script = ExtResource("1_58x8p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_fue32")
+animation = &"start"
+frame = 3
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -1.5)
+shape = SubResource("RectangleShape2D_wdn2q")

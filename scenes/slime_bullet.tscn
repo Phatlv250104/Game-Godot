@@ -1,0 +1,61 @@
+[gd_scene load_steps=9 format=3 uid="uid://1sw0m7h3col1"]
+
+[ext_resource type="Script" uid="uid://c50mgspi8l21c" path="res://scripts/slime_bullet.gd" id="1_yubdh"]
+[ext_resource type="Texture2D" uid="uid://du3vugcn1vrmp" path="res://assets/sprites/Eff_DanDoc1.png" id="2_yubdh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvs0k"]
+atlas = ExtResource("2_yubdh")
+region = Rect2(25, 210, 181, 136)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhiwb"]
+atlas = ExtResource("2_yubdh")
+region = Rect2(229, 210, 181, 136)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6codh"]
+atlas = ExtResource("2_yubdh")
+region = Rect2(493, 207, 234, 142)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbq8l"]
+atlas = ExtResource("2_yubdh")
+region = Rect2(756, 207, 234, 142)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pbq8l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvs0k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhiwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6codh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbq8l")
+}],
+"loop": false,
+"name": &"fly",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hrcfk"]
+size = Vector2(56, 20)
+
+[node name="SlimeBullet" type="Area2D"]
+collision_layer = 64
+collision_mask = 2
+script = ExtResource("1_yubdh")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 1.1920929e-07)
+scale = Vector2(0.4233871, 0.3773585)
+sprite_frames = SubResource("SpriteFrames_pbq8l")
+animation = &"fly"
+frame = 3
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hrcfk")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]

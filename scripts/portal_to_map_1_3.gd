@@ -8,4 +8,4 @@ func _on_body_entered(body):
 		# 🔥 LƯU TRẠNG THÁI
 		body.save_data()
 		# Chỉ cần gọi hàm từ Global, Global sẽ lo hết phần còn lại
-		Global.transition_to_scene("res://scenes/game.tscn", Vector2(50, -115))
+		Global.transition_to_scene("res://scenes/game.tscn", Vector2(50, -110))
