@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6usd6vagj4dw"]
+
+[ext_resource type="Script" uid="uid://balls3qxu8y88" path="res://scripts/portal_fragment.gd" id="1_sk6f5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0ir3q"]
+radius = 17.029387
+
+[node name="PortalFragment" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_sk6f5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 9.536743e-07)
+scale = Vector2(0.03930664, 0.037841804)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_0ir3q")

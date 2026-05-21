@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://cjm082p80n8u1"]
+[gd_scene load_steps=5 format=3 uid="uid://cjm082p80n8u1"]
 
 [ext_resource type="Script" uid="uid://bl6odjbbe33hi" path="res://scenes/chest.gd" id="1_sy5e1"]
 [ext_resource type="Texture2D" uid="uid://dviumh4okjiu" path="res://assets/sprites/Ruong-removebg-preview.png" id="2_gqd3d"]
@@ -6,10 +6,12 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yue2o"]
 size = Vector2(82.5, 53)
 
-[node name="Chest" type="Area2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_sy5e1"]
+radius = 80.280754
+
+[node name="Chest" type="StaticBody2D"]
 collision_mask = 2
 script = ExtResource("1_sy5e1")
-item_texture = ExtResource("2_gqd3d")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.21819526, 0.21341462)
@@ -17,3 +19,10 @@ texture = ExtResource("2_gqd3d")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_yue2o")
+
+[node name="InteractArea" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+shape = SubResource("CircleShape2D_sy5e1")

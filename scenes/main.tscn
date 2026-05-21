@@ -1,16 +1,644 @@
-[gd_scene load_steps=3 format=3 uid="uid://xjmrlv04dc32"]
+[gd_scene load_steps=34 format=3 uid="uid://xjmrlv04dc32"]
 
 [ext_resource type="Script" uid="uid://cfvur5aw27iaf" path="res://scripts/main.gd" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://climsdl1akr06" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://cpkq1oxk1y83c" path="res://scenes/InventoryUI.gd" id="3_yc10j"]
+[ext_resource type="Texture2D" uid="uid://batjmxxwe0ngq" path="res://assets/sprites/Inventory1.png" id="4_jscy8"]
+[ext_resource type="Script" uid="uid://dcx1efgnrxlu" path="res://scripts/slot_1.gd" id="5_pm3ni"]
+[ext_resource type="Script" uid="uid://dtpq8s7mqkcw" path="res://scripts/slot_2.gd" id="6_y6deb"]
+[ext_resource type="Script" uid="uid://bnl8knbd5snga" path="res://scripts/slot_3.gd" id="7_og1vs"]
+[ext_resource type="Script" uid="uid://c2861xwkwalml" path="res://scripts/slot_4.gd" id="8_2wyq8"]
+[ext_resource type="Script" uid="uid://psj1blwlmab" path="res://scripts/slot_5.gd" id="9_vxglm"]
+[ext_resource type="Script" uid="uid://bx3fkpb2kxi3v" path="res://scripts/slot_6.gd" id="10_2f3dj"]
+[ext_resource type="Script" uid="uid://kyx3uv0ok24k" path="res://scripts/slot_7.gd" id="11_yq6so"]
+[ext_resource type="Script" uid="uid://b143x524b7xb4" path="res://scripts/slot_8.gd" id="12_fv21b"]
+[ext_resource type="Script" uid="uid://4ovkh0av16ak" path="res://scripts/slot_9.gd" id="13_tel4y"]
+[ext_resource type="Script" uid="uid://qhadohvx5f6s" path="res://scripts/slot_10.gd" id="14_qkpxi"]
+[ext_resource type="Script" uid="uid://dqcrcrsbtf5n7" path="res://scripts/slot_11.gd" id="15_5q0nq"]
+[ext_resource type="Script" uid="uid://b8y8x6dhl1657" path="res://scripts/slot_12.gd" id="16_dgi5k"]
+[ext_resource type="Script" uid="uid://c32hjmln3o1vr" path="res://scripts/slot_13.gd" id="17_j8jky"]
+[ext_resource type="Script" uid="uid://ddckqgu63h8l1" path="res://scripts/slot_14.gd" id="18_kmb1v"]
+[ext_resource type="Script" uid="uid://jv6r3n3o6quo" path="res://scripts/slot_15.gd" id="19_fuf3a"]
+[ext_resource type="Script" uid="uid://cl6oy2g2sd436" path="res://scripts/slot_16.gd" id="20_pibwh"]
+[ext_resource type="Script" uid="uid://b68bcxcfeh1lc" path="res://scenes/hp_bar.gd" id="21_c6pm6"]
+[ext_resource type="PackedScene" uid="uid://d2yihtp3qpixq" path="res://scenes/hot_bar_ui.tscn" id="21_og1vs"]
+[ext_resource type="Script" uid="uid://cf0ejlh8vqi74" path="res://scripts/hunger_bar.gd" id="22_jscy8"]
+[ext_resource type="Texture2D" uid="uid://donfbn2243isa" path="res://assets/sprites/heart (32x32).png" id="22_y6deb"]
+[ext_resource type="Texture2D" uid="uid://bxas2f1hemlww" path="res://assets/sprites/DuiGa1.png" id="24_og1vs"]
+[ext_resource type="Texture2D" uid="uid://byy20xtith3qj" path="res://assets/sprites/Thanh_Oxi.png" id="26_2wyq8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5he1u"]
+texture = ExtResource("4_jscy8")
+region_rect = Rect2(315, 88, 398, 389)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5poiv"]
+border_color = Color(0.8, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2cjbq"]
+bg_color = Color(0.9464306, 0, 0.15170172, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yc10j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jscy8"]
+bg_color = Color(0.7886576, 0.32144487, 0.20040447, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vxglm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2f3dj"]
 
 [node name="main" type="Node2D"]
 script = ExtResource("1_0wfyh")
 
 [node name="Player" parent="." instance=ExtResource("1_o5qli")]
 z_index = 5
+position = Vector2(213, -5)
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 
 [node name="MapContainer" type="Node2D" parent="." groups=["map_container"]]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="CanvasLayer"]
+
+[node name="InventoryUI" type="Control" parent="CanvasLayer/UI" groups=["inventory"]]
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_yc10j")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/UI/InventoryUI"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -240.0
+offset_right = 240.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_5he1u")
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/UI/InventoryUI/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -190.0
+offset_right = 190.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 4
+
+[node name="Slot1" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("5_pm3ni")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot1"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot2" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("6_y6deb")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot2"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot3" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("7_og1vs")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot3"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot4" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("8_2wyq8")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot4"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot5" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("9_vxglm")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot5"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot6" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("10_2f3dj")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot6"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot6"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot7" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("11_yq6so")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot7"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot7"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot8" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("12_fv21b")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot8"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot8"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot9" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("13_tel4y")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot9"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot9"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot10" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("14_qkpxi")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot10"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot10"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot11" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("15_5q0nq")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot11"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot11"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot12" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("16_dgi5k")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot12"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot12"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot13" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("17_j8jky")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot13"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot13"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot14" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("18_kmb1v")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot14"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot14"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot15" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("19_fuf3a")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot15"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot15"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Slot16" type="Panel" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+script = ExtResource("20_pibwh")
+
+[node name="ItemIcon" type="TextureRect" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot16"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="CanvasLayer/UI/InventoryUI/Panel/GridContainer/Slot16"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="HotBarUI" parent="CanvasLayer/UI" instance=ExtResource("21_og1vs")]
+
+[node name="HUD" type="VBoxContainer" parent="CanvasLayer"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 88.0
+
+[node name="HPContainer" type="HBoxContainer" parent="CanvasLayer/HUD"]
+layout_mode = 2
+
+[node name="HeartIcon" type="TextureRect" parent="CanvasLayer/HUD/HPContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("22_y6deb")
+expand_mode = 1
+
+[node name="HPBar" type="ProgressBar" parent="CanvasLayer/HUD/HPContainer"]
+custom_minimum_size = Vector2(400, 30)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_5poiv")
+theme_override_styles/fill = SubResource("StyleBoxFlat_2cjbq")
+max_value = 10.0
+value = 10.0
+show_percentage = false
+script = ExtResource("21_c6pm6")
+
+[node name="HungerContainer" type="HBoxContainer" parent="CanvasLayer/HUD"]
+layout_mode = 2
+
+[node name="MeatIcon" type="TextureRect" parent="CanvasLayer/HUD/HungerContainer"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("24_og1vs")
+expand_mode = 1
+
+[node name="HungerBar" type="ProgressBar" parent="CanvasLayer/HUD/HungerContainer"]
+custom_minimum_size = Vector2(400, 30)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_yc10j")
+theme_override_styles/fill = SubResource("StyleBoxFlat_jscy8")
+value = 100.0
+show_percentage = false
+script = ExtResource("22_jscy8")
+
+[node name="OxygenContainer" type="HBoxContainer" parent="CanvasLayer/HUD"]
+layout_mode = 2
+
+[node name="OxiIcon" type="TextureRect" parent="CanvasLayer/HUD/OxygenContainer"]
+custom_minimum_size = Vector2(60, 40)
+layout_mode = 2
+texture = ExtResource("26_2wyq8")
+expand_mode = 1
+
+[node name="OxygenBar" type="ProgressBar" parent="CanvasLayer/HUD/OxygenContainer"]
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_vxglm")
+theme_override_styles/fill = SubResource("StyleBoxFlat_2f3dj")
+value = 100.0
+show_percentage = false
+
+[node name="OxygenTimeLabel" type="Label" parent="CanvasLayer/HUD/OxygenContainer"]
+layout_mode = 2
+text = "10s"
+
+[node name="OxygenWarningLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -175.0
+offset_right = 16.0
+offset_bottom = -133.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "MÁY OXI HỎNG! HÃY SỬA NGAY NẾU KHÔNG OXI SẼ HẾT TRONG: 300s"
+horizontal_alignment = 1
+vertical_alignment = 1

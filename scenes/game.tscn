@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=4 uid="uid://xpuc14rorgo6"]
+[gd_scene load_steps=26 format=4 uid="uid://xpuc14rorgo6"]
 
 [ext_resource type="Script" uid="uid://cr3ixmrdwm7d" path="res://scripts/game.gd" id="1_p57ef"]
 [ext_resource type="Texture2D" uid="uid://by51iau4yjk36" path="res://assets/sprites/MapHamMoHoanThien.jpg" id="2_yqjtg"]
@@ -11,7 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://dfvlk6ksbmryc" path="res://scenes/ChestUI.tscn" id="9_0tnpc"]
 [ext_resource type="Script" uid="uid://dpr1ue3ksc5ps" path="res://scripts/portal_to_map_2.gd" id="12_dinhu"]
 [ext_resource type="Script" uid="uid://8yghsgsup3s6" path="res://scripts/portal_to_map_4.gd" id="13_kvuet"]
-[ext_resource type="Script" uid="uid://djg2gojuy3kjl" path="res://scripts/portal_to_map_tiep_tan.gd" id="14_ir15t"]
+[ext_resource type="PackedScene" uid="uid://d0t1xemqijqff" path="res://scenes/axe.tscn" id="14_ca42v"]
+[ext_resource type="Script" uid="uid://bdhl7h10av61t" path="res://scripts/portal_to_map_tiep_tan.gd" id="14_ir15t"]
 [ext_resource type="PackedScene" uid="uid://2av8t71bvlac" path="res://scenes/tree.tscn" id="14_trtic"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
@@ -15312,3 +15313,7 @@ position = Vector2(186, 118)
 
 [node name="Slime4" parent="Slimes" instance=ExtResource("3_lbhrr")]
 position = Vector2(-189, -54)
+
+[node name="Axe" parent="." instance=ExtResource("14_ca42v")]
+position = Vector2(326, 184)
+rotation = 0.7941248

@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://w44l5yqi1mvj"]
+
+[ext_resource type="Script" uid="uid://yy5a0se5pd02" path="res://scripts/oxygen_machine.gd" id="1_2wr47"]
+[ext_resource type="Texture2D" uid="uid://cj21bg3xbq3y5" path="res://assets/sprites/MayOxi_Hu.png" id="1_tj35n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2wr47"]
+size = Vector2(139, 111)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2wr47"]
+radius = 134.0597
+
+[node name="OxygenMachine" type="StaticBody2D"]
+collision_mask = 2
+script = ExtResource("1_2wr47")
+
+[node name="MachineSprite" type="Sprite2D" parent="."]
+position = Vector2(1, 2.842171e-14)
+scale = Vector2(0.28222656, 0.30322003)
+texture = ExtResource("1_tj35n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_2wr47")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_2wr47")

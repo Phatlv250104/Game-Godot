@@ -5424,6 +5424,8 @@ script = ExtResource("6_ryx0p")
 position = Vector2(486, 38)
 shape = SubResource("RectangleShape2D_s43yw")
 
+[node name="BossSlime" parent="." instance=ExtResource("7_0a7yh")]
+
 [node name="Trees" type="Node2D" parent="."]
 
 [node name="Tree" parent="Trees" instance=ExtResource("7_vtpsr")]
@@ -5467,5 +5469,3 @@ position = Vector2(-123, 120)
 
 [node name="Tree12" parent="Trees" instance=ExtResource("7_vtpsr")]
 position = Vector2(284, 123)
-
-[node name="BossSlime" parent="Trees" instance=ExtResource("7_0a7yh")]

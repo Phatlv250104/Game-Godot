@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://pu8p5vw5grnn"]
+
+[ext_resource type="Texture2D" uid="uid://d4cu73dclqnos" path="res://assets/sprites/CauGiao_Off.png" id="1_mak62"]
+[ext_resource type="Script" uid="uid://cf17qs7rgk0bp" path="res://scripts/CauDao.gd" id="1_vt6qk"]
+[ext_resource type="Texture2D" uid="uid://lbsscr2nsn3q" path="res://assets/sprites/CauGiao_On.png" id="2_fh4qn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vt6qk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mak62"]
+radius = 64.28063
+
+[node name="CauDao" type="StaticBody2D"]
+collision_mask = 2
+script = ExtResource("1_vt6qk")
+texture_on = ExtResource("2_fh4qn")
+texture_off = ExtResource("1_mak62")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 7.6293945e-06)
+scale = Vector2(0.033203125, 0.032226563)
+texture = ExtResource("1_mak62")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_vt6qk")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_mak62")

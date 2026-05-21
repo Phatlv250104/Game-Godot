@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://edmh3lgo1xyi"]
+
+[ext_resource type="AudioStream" uid="uid://dn4x1lv53hrd" path="res://assets/sounds/minecraft_damage_oof_sound_effect-www_tiengdong_com.mp3" id="1_k12cq"]
+
+[node name="HitSound" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_k12cq")

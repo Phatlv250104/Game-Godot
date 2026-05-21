@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbfy1j7cj8ln6" path="res://scenes/ChestUI.gd" id="1_r145c"]
 
-[node name="CanvasPlayer" type="CanvasLayer"]
-
-[node name="ChestUI" type="Control" parent="." groups=["chest_ui"]]
+[node name="ChestUI" type="Control" groups=["chest_ui"]]
 visible = false
 layout_mode = 3
 anchors_preset = 8
@@ -20,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_r145c")
 
-[node name="Panel" type="Panel" parent="ChestUI"]
+[node name="Panel" type="Panel" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -34,17 +32,17 @@ offset_bottom = 250.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GridContainer" type="GridContainer" parent="ChestUI/Panel"]
+[node name="GridContainer" type="GridContainer" parent="Panel"]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 columns = 4
 
-[node name="Slot1" type="TextureRect" parent="ChestUI/Panel/GridContainer"]
+[node name="Slot1" type="TextureRect" parent="Panel/GridContainer"]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="ChestUI/Panel/GridContainer/Slot1"]
+[node name="TextureRect" type="TextureRect" parent="Panel/GridContainer/Slot1"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -60,11 +58,11 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Slot2" type="TextureRect" parent="ChestUI/Panel/GridContainer"]
+[node name="Slot2" type="TextureRect" parent="Panel/GridContainer"]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="ChestUI/Panel/GridContainer/Slot2"]
+[node name="TextureRect" type="TextureRect" parent="Panel/GridContainer/Slot2"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -80,11 +78,11 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Slot3" type="TextureRect" parent="ChestUI/Panel/GridContainer"]
+[node name="Slot3" type="TextureRect" parent="Panel/GridContainer"]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="ChestUI/Panel/GridContainer/Slot3"]
+[node name="TextureRect" type="TextureRect" parent="Panel/GridContainer/Slot3"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

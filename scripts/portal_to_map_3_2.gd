@@ -5,6 +5,8 @@ func _ready():
 
 func _on_body_entered(body):
 	if body.is_in_group("player"):
+		if Global.is_transitioning:
+			return
 		# 🔥 LƯU TRẠNG THÁI
 		body.save_data()
 		# Chỉ cần gọi hàm từ Global, Global sẽ lo hết phần còn lại

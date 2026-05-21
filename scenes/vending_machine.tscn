@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://hx4esmd5q54b"]
+
+[ext_resource type="Texture2D" uid="uid://qapmc2uhrbj" path="res://assets/sprites/MayBanHang.png" id="1_b56hl"]
+[ext_resource type="Script" uid="uid://hlxb0q51yckn" path="res://scripts/vending_machine.gd" id="1_ehe3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ehe3j"]
+size = Vector2(94, 143)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ocs34"]
+radius = 115.35164
+
+[node name="VendingMachine" type="StaticBody2D" groups=["vending_machines"]]
+collision_mask = 2
+script = ExtResource("1_ehe3j")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.2915039, 0.2956172)
+texture = ExtResource("1_b56hl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, -1.5)
+shape = SubResource("RectangleShape2D_ehe3j")
+
+[node name="InteractArea" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" groups=["vending_machines"]]
+shape = SubResource("CircleShape2D_ocs34")
+
+[connection signal="body_entered" from="InteractArea" to="." method="_on_interact_area_body_entered"]

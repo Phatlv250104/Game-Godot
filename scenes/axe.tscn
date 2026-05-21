@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://d0t1xemqijqff"]
+
+[ext_resource type="Script" uid="uid://nomcn4qk5rcp" path="res://scripts/axe.gd" id="1_725vr"]
+[ext_resource type="Texture2D" uid="uid://cws1nw6qbi54" path="res://assets/sprites/axe.png" id="2_725vr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_725vr"]
+size = Vector2(15, 26)
+
+[node name="Axe" type="Area2D" groups=["items"]]
+z_index = 6
+collision_mask = 2
+script = ExtResource("1_725vr")
+item_texture = ExtResource("2_725vr")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(2.2737368e-13, -5.9604645e-08)
+scale = Vector2(0.04589843, 0.045043945)
+texture = ExtResource("2_725vr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_725vr")

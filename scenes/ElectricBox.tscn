@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://ddrw55wwqq3ib"]
+
+[ext_resource type="Texture2D" uid="uid://dipqyy4aha5qx" path="res://assets/sprites/BangDien.png" id="1_rebco"]
+[ext_resource type="Script" uid="uid://dy4yna66v10kb" path="res://scripts/ElectricBox.gd" id="1_sh0y8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sh0y8"]
+size = Vector2(24, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_imypy"]
+radius = 58.00862
+
+[node name="ElectricBox" type="StaticBody2D"]
+collision_mask = 2
+script = ExtResource("1_sh0y8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.03686525, 0.032714836)
+texture = ExtResource("1_rebco")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_sh0y8")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_imypy")
+
+[connection signal="body_entered" from="InteractionArea" to="." method="_on_interaction_area_body_entered"]
+[connection signal="body_exited" from="InteractionArea" to="." method="_on_interaction_area_body_exited"]

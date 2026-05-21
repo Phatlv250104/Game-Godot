@@ -1,0 +1,37 @@
+[gd_scene load_steps=9 format=3 uid="uid://b6668vydy5o11"]
+
+[ext_resource type="Script" uid="uid://c4l4mnwnob4vj" path="res://scripts/portal.gd" id="1_1ffj6"]
+[ext_resource type="Texture2D" uid="uid://bq2pmhs5kqujl" path="res://assets/sprites/Cong_Hu.png" id="1_v0xau"]
+[ext_resource type="Texture2D" uid="uid://h0x2jrtiau2j" path="res://assets/sprites/Manh1.png" id="3_ckw30"]
+[ext_resource type="Texture2D" uid="uid://cwhbxlggoipc6" path="res://assets/sprites/Manh2.png" id="4_4pvrx"]
+[ext_resource type="Texture2D" uid="uid://bhbwtdu8f4x3t" path="res://assets/sprites/Manh3.png" id="5_i0ytf"]
+[ext_resource type="Texture2D" uid="uid://cswjjnigshiem" path="res://assets/sprites/Cong_Lanh.png" id="6_frqps"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1ffj6"]
+radius = 111.11256
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v0xau"]
+radius = 169.1863
+
+[node name="Portal" type="StaticBody2D"]
+z_index = 5
+collision_mask = 2
+script = ExtResource("1_1ffj6")
+img_hu = ExtResource("1_v0xau")
+img_manh1 = ExtResource("3_ckw30")
+img_manh2 = ExtResource("4_4pvrx")
+img_manh3 = ExtResource("5_i0ytf")
+img_lanh = ExtResource("6_frqps")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.2548828, 0.24511719)
+texture = ExtResource("1_v0xau")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1ffj6")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_v0xau")

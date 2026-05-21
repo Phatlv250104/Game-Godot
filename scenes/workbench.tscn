@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://vxs3s2l0ggul"]
+
+[ext_resource type="Texture2D" uid="uid://dailnj0uelfno" path="res://assets/sprites/BanCheTao.png" id="1_4ij56"]
+[ext_resource type="Script" uid="uid://c1ctftm60n55p" path="res://scripts/workbench.gd" id="1_5602k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5602k"]
+size = Vector2(67, 66)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7tolv"]
+radius = 74.00676
+
+[node name="Workbench" type="StaticBody2D"]
+collision_mask = 2
+script = ExtResource("1_5602k")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.11596679, 0.10180664)
+texture = ExtResource("1_4ij56")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_5602k")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_7tolv")
+
+[connection signal="body_entered" from="InteractionArea" to="." method="_on_interaction_area_body_entered"]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bijjdbotq58ja"]
+
+[ext_resource type="AudioStream" uid="uid://40olt7f0q3jr" path="res://assets/sounds/Am_thanh_tieng_bonk-www_tiengdong_com.mp3" id="1_sji3i"]
+
+[node name="AttackSound" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_sji3i")
